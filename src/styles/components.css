@@ -135,6 +135,8 @@
 
 .ledger-meta {
   display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
   padding: 0.25rem 0.65rem;
   border-radius: var(--radius-chip);
   background-color: var(--badge-bg);
