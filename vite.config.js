@@ -81,7 +81,7 @@ function layoutConsistencyPlugin(isProd) {
 }
 
 function smartAssetInlinerPlugin(isProd) {
-  const CSS_INLINE_LIMIT = 20 * 1024; // Inline CSS up to 20 KB
+  const CSS_INLINE_LIMIT = 24 * 1024; // Inline CSS up to 24 KB (~5 KB gzipped)
   const JS_INLINE_LIMIT = 5 * 1024;   // Inline critical JS up to 5 KB
 
   return {
@@ -154,6 +154,12 @@ function smartAssetInlinerPlugin(isProd) {
       });
 
       console.log(`[Smart Asset Inliner] Processed ${htmlFiles.length} HTML files (CSS: ${cssSize <= CSS_INLINE_LIMIT ? 'Inlined' : 'External'}, JS: ${jsSize <= JS_INLINE_LIMIT ? 'Inlined' : 'External'}).`);
+      if (cssSize > CSS_INLINE_LIMIT) {
+        console.warn(`[Lighthouse Guard] CSS (${(cssSize / 1024).toFixed(2)} KB) exceeds ${CSS_INLINE_LIMIT / 1024} KB inline budget and will be render-blocking.`);
+      }
+      if (jsSize > JS_INLINE_LIMIT) {
+        console.warn(`[Lighthouse Guard] JS (${(jsSize / 1024).toFixed(2)} KB) exceeds ${JS_INLINE_LIMIT / 1024} KB inline budget.`);
+      }
     }
   };
 }

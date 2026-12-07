@@ -57,7 +57,15 @@ All visual tokens live in `src/styles/tokens.css` and switch cleanly via `docume
 
 ---
 
-## 4. Pre-Ship Quality Checklist
+## 4. 100/100 Lighthouse & Performance Guardrails
+
+- **Zero Render-Blocking Assets:** Keep total CSS within `CSS_INLINE_LIMIT` (`24 KB` raw / ~`5 KB` gzipped) and JS within `JS_INLINE_LIMIT` (`5 KB`) in `vite.config.js`. Watch the `[Smart Asset Inliner]` build output for `CSS: Inlined, JS: Inlined` and `[Lighthouse Guard]` warnings.
+- **Responsive Image `sizes`:** Match `<picture>` `sizes` to rendered widths (`(max-width: 480px) 480px, (max-width: 1024px) 768px, 1072px`) with explicit `width`, `height`, and `aspect-ratio` so mobile/tablet viewports never download oversized `1200w` files.
+- **Soft-Badge Contrast:** Never use `--color-accent` directly as text on `--color-accent-soft`. Always use `--color-accent-soft-ink` for soft badges/status pills and `--color-accent-ink` for solid buttons.
+
+---
+
+## 5. Pre-Ship Quality Checklist
 
 - [ ] No `1px` wireframe borders where tonal surfaces already separate cleanly
 - [ ] Zero native `alert()` / `confirm()` / `prompt()` or unstyled `<select>` / checkbox / radio controls

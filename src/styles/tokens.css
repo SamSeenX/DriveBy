@@ -15,6 +15,7 @@
   --color-accent-hover: #0d625b;
   --color-accent-ink: #ffffff;
   --color-accent-soft: rgba(15, 118, 110, 0.11);
+  --color-accent-soft-ink: #0b5a54;
   --color-accent-2: #ff6440;
   --color-accent-2-soft: rgba(255, 100, 64, 0.13);
   --color-accent-2-ink: #b8371a;
@@ -65,6 +66,7 @@
   --color-accent-hover: #0a665d;
   --color-accent-ink: #ffffff;
   --color-accent-soft: #cdeae3;
+  --color-accent-soft-ink: #095e56;
   --color-accent-2: #6366f1;
   --color-accent-2-soft: rgba(99, 102, 241, 0.12);
   --color-accent-2-ink: #4338ca;
@@ -89,6 +91,7 @@
   --color-accent-hover: #5eead4;
   --color-accent-ink: #0a1f1c;
   --color-accent-soft: rgba(45, 212, 191, 0.14);
+  --color-accent-soft-ink: #5eead4;
   --color-accent-2: #fb923c;
   --color-accent-2-soft: rgba(251, 146, 60, 0.15);
   --color-accent-2-ink: #fdba74;

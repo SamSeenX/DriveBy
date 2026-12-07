@@ -54,7 +54,7 @@
 
 .rule-badge.is-do {
   background-color: var(--color-accent-soft);
-  color: var(--color-accent);
+  color: var(--color-accent-soft-ink);
 }
 
 .rule-badge.is-dont {
