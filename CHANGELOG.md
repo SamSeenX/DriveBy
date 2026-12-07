@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.3.1] - 2026-12-07
+
+### Fixed
+- **100/100 Lighthouse Performance & Accessibility**: Raised `CSS_INLINE_LIMIT` to `24 KB` in `vite.config.js` with `[Lighthouse Guard]` budget warnings to eliminate render-blocking CSS, tightened hero `<picture>` `sizes` to prevent oversized `1200w` downloads, and added `--color-accent-soft-ink` for `>= 5.6:1` contrast on status pills and badges.
+
+---
+
 ## [1.3.0] - 2026-12-07
 
 ### Added
