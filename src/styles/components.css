@@ -83,13 +83,13 @@
 
 .btn-secondary {
   background-color: var(--color-surface);
-  color: var(--color-ink);
+  color: var(--color-accent);
   border: var(--card-border);
   box-shadow: var(--card-shadow);
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-surface-alt);
+  background-color: var(--color-accent-soft);
   color: var(--color-accent);
 }
 

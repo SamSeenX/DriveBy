@@ -30,7 +30,7 @@ All visual tokens live in `src/styles/tokens.css` and switch cleanly via `docume
 
 ### Primary vs Secondary Accent Logic
 - **Primary Accent (`--color-accent`, `--color-accent-ink`, `--color-accent-soft`):**
-  - Strictly for interactive actions and focal data: primary CTA buttons, active nav links, focus rings, copy-success pills, key metric numbers, and positive benchmark highlights.
+  - Strictly for interactive actions and focal data: solid primary CTA buttons (`background: --color-accent; color: --color-accent-ink`), secondary action pills (`background: --color-surface; color: --color-accent`), active nav links, focus rings, copy-success pills, key metric numbers, and positive benchmark highlights.
 - **Secondary Accent (`--color-accent-2`, `--color-accent-2-soft`, `--color-accent-2-ink`):**
   - Strictly for passive categorization and metadata: card category pills, folio tags, and subsection markers (`01 · Architecture`) so metadata never competes visually with primary CTAs.
 - **Contrast Rule:** Always pair solid primary buttons with `--color-accent-ink` (never hardcoded `#ffffff`) so both light and dark modes meet at least `4.5:1` WCAG AA contrast.
