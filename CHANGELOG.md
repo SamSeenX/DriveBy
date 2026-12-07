@@ -5,6 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.3.0] - 2026-12-07
+
+### Added
+- **3-Style `data-ui` Design System**: Added `paper` (Calm Paper Studio), `expressive` (Material Expressive), and `graphite` (Dark Graphite Studio) palettes in `src/styles/tokens.css` with zero-FOUC OS dark-mode auto-detection and a visual split-tone swatch pill switcher.
+- **Generalized Secondary Accent Tokens**: Standardized `--color-accent-2`, `--color-accent-2-soft`, and `--color-accent-2-ink` across all three themes for passive metadata and categorization.
+- **UI/UX & Theming Playbook**: Added `docs/UI_UX_PLAYBOOK.md` and interactive `/ui-ux-playbook.html` page (indexed in `sitemap.xml` and linked from `index.html`, `/items/`, and footer) featuring live themed modal, toast, segmented pill, and custom checkbox demos plus Do's and Don'ts.
+
+### Changed
+- **Tonal Depth & Frosted Chrome**: Redesigned `index.html` and shared stylesheets (`layout.css`, `nav.css`, `components.css`, `cards.css`, `showcase.css`, `prose.css`, `playbook.css`, `overlay.css`) with frosted sticky headers, recessed tinted cover trays, sentence-case headings, and monochrome inline SVG icons in place of boxed wireframe borders and emojis.
+
+---
+
 ## [1.2.0] - 2026-11-07
 
 ### Added

@@ -1,4 +1,5 @@
 import { themeManager } from './core/theme-manager.js';
+import { initPlaybookDemo } from './core/playbook-demo.js';
 
 function initMobileMenu() {
   const menuBtn = document.getElementById('mobile-menu-btn');
@@ -28,19 +29,21 @@ function initCopyButtons() {
 
   copyBtn.addEventListener('click', async () => {
     const text = codeEl.innerText.trim();
+    const labelEl = copyBtn.querySelector('.copy-label') || copyBtn;
+    const originalText = labelEl.textContent;
+
     try {
       await navigator.clipboard.writeText(text);
-      const originalText = copyBtn.innerText;
-      copyBtn.innerText = 'Copied!';
-      copyBtn.style.color = '#38bdf8';
-      setTimeout(() => {
-        copyBtn.innerText = originalText;
-        copyBtn.style.color = '';
-      }, 2000);
     } catch {
-      copyBtn.innerText = 'Copied!';
-      setTimeout(() => { copyBtn.innerText = 'Copy'; }, 2000);
+      // Fallback visual confirmation even if clipboard permission is restricted
     }
+
+    labelEl.textContent = 'Copied';
+    copyBtn.classList.add('is-copied');
+    setTimeout(() => {
+      labelEl.textContent = originalText;
+      copyBtn.classList.remove('is-copied');
+    }, 1800);
   });
 }
 
@@ -48,4 +51,5 @@ document.addEventListener('DOMContentLoaded', () => {
   themeManager.init();
   initMobileMenu();
   initCopyButtons();
+  initPlaybookDemo();
 });

@@ -117,13 +117,21 @@ function generateArchivePage(items) {
 
   const cardsHtml = items.map(item => `      <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-          <span class="badge" style="color: var(--accent); font-weight: 600; font-size: 0.8rem;">${item.category}</span>
+          <span class="ledger-meta" style="margin-bottom: 0;">${item.category}</span>
           <span style="color: var(--text-secondary); font-size: 0.75rem;">${item.readingTimeLabel}</span>
         </div>
         <h3><a href="/items/${item.id}/">${item.title}</a></h3>
         <p>${item.tagline}</p>
-        <a href="/items/${item.id}/" class="btn btn-secondary" style="margin-top: 1rem; display: inline-block;">Read Guide &rarr;</a>
-      </div>`).join('\n');
+        <a href="/items/${item.id}/" class="btn btn-secondary" style="margin-top: 1rem;">Read Guide &rarr;</a>
+      </div>`).join('\n') + `\n      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <span class="ledger-meta" style="margin-bottom: 0;">Design System</span>
+          <span style="color: var(--text-secondary); font-size: 0.75rem;">Interactive</span>
+        </div>
+        <h3><a href="/ui-ux-playbook.html">UI/UX &amp; Theming Playbook</a></h3>
+        <p>Tonal surface depth, 3-style data-ui theming, primary vs secondary accent rules, and accessible custom controls.</p>
+        <a href="/ui-ux-playbook.html" class="btn btn-secondary" style="margin-top: 1rem;">Open Playbook &rarr;</a>
+      </div>`;
 
   return `<!DOCTYPE html>
 <html lang="en">

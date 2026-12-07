@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="Production-ready, zero-hydration static site generator built with Vite and vanilla JS. Instant 100/100 Lighthouse performance, $0/month free edge hosting, and strict sub-200-line modularity.">
   <meta name="twitter:image" content="https://ssg.samseen.dev/og-thumbnail.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <script>(function(){var s=localStorage.getItem('vanilla_app_theme');if(s==='dark'){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <script>(function(){var b={paper:'#f4f3ef',expressive:'#eef4f2',graphite:'#111518'},c={paper:'light',expressive:'light',graphite:'dark'},t='paper';try{var s=localStorage.getItem('app-theme');if(s&&b[s])t=s;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='graphite';}catch(e){}var r=document.documentElement;r.dataset.ui=t;r.style.backgroundColor=b[t];r.style.colorScheme=c[t];})();</script>
   <link rel="stylesheet" href="/src/styles/main.css">
   <link rel="canonical" href="https://ssg.samseen.dev/">
   <script type="application/ld+json">
@@ -48,8 +48,10 @@
 <body>
   <header class="site-header">
   <div class="header-container">
-    <a href="/" class="brand-logo" aria-label="Home">
-      <span class="logo-icon">⚡</span>
+    <a href="/" class="brand-logo" aria-label="VanillaSSG Home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+      </svg>
       <span class="logo-text">VanillaSSG</span>
     </a>
     <nav id="site-nav" class="site-nav" aria-label="Main Navigation">
@@ -63,7 +65,11 @@
       </ul>
     </nav>
     <div class="header-actions">
-      <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <div class="theme-switcher-pill" role="group" aria-label="Theme Switcher">
+        <button type="button" class="theme-swatch-btn" data-theme="paper" title="Calm Paper" aria-label="Switch to Calm Paper theme" aria-pressed="true" style="--swatch-bg: #0f766e; --swatch-accent: #ff6440;"></button>
+        <button type="button" class="theme-swatch-btn" data-theme="expressive" title="Material Expressive" aria-label="Switch to Material Expressive theme" aria-pressed="false" style="--swatch-bg: #d6ebe4; --swatch-accent: #0d9488;"></button>
+        <button type="button" class="theme-swatch-btn" data-theme="graphite" title="Dark Graphite" aria-label="Switch to Dark Graphite theme" aria-pressed="false" style="--swatch-bg: #111518; --swatch-accent: #2dd4bf;"></button>
+      </div>
       <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
@@ -77,203 +83,227 @@
     <section class="hero">
       <div class="status-pill">
         <span class="status-dot"></span>
-        <span>STATIC EDGE SPEC &bull; VITE 6</span>
+        <span>Static edge spec · Vite 6</span>
       </div>
-      <h1>Zero-Hydration Vanilla JS Static Site Generator</h1>
-      <p>Ship blazingly fast multi-page static websites straight to the edge with pure HTML, Vite, and zero client framework runtime. Host 100% free on Cloudflare Pages.</p>
-      
+      <h1>Zero-hydration Vanilla JS static site generator</h1>
+      <p>Ship fast multi-page static websites straight to the edge with pure HTML, Vite, and zero client framework runtime. Host free on Cloudflare Pages.</p>
+
       <div class="hero-actions">
-        <a href="https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⚡ Use Template on GitHub</a>
-        <a href="/items/" class="btn btn-secondary">📖 Explore Live Demo Pages</a>
+        <a href="https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span>Use template on GitHub</span>
+        </a>
+        <a href="/items/" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          <span>Explore demo pages</span>
+        </a>
+        <a href="/ui-ux-playbook.html" class="btn btn-secondary">
+          <span>UI/UX Playbook</span>
+        </a>
       </div>
 
       <div class="terminal-card">
-        <div class="terminal-header">
-          <span>SCAFFOLD WORKSPACE</span>
-          <span class="terminal-prompt-tag">BASH</span>
+        <div class="terminal-code">
+          <span class="terminal-prompt-symbol">$</span><span id="copy-cmd-text">npx degit SamSeenX/Vanilla-SSG-by-SamSeen my-site</span>
         </div>
-        <div class="terminal-body">
-          <div class="terminal-code"><span class="terminal-prompt-symbol">$</span><span id="copy-cmd-text">npx degit SamSeenX/Vanilla-SSG-by-SamSeen my-site</span></div>
-          <button id="copy-cmd-btn" class="copy-btn" aria-label="Copy scaffold command">Copy</button>
-        </div>
+        <button id="copy-cmd-btn" class="copy-btn" type="button" aria-label="Copy scaffold command">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span class="copy-label">Copy</span>
+        </button>
       </div>
 
-      <div class="hero-image-wrap" style="margin-top: 2.5rem; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 20px 40px rgba(0,0,0,0.4); aspect-ratio: 16 / 9; width: 100%; background: var(--bg-surface);">
-        <picture class="responsive-figure" style="margin: 0; border: none; aspect-ratio: 16 / 9; width: 100%; display: block;">
+      <div class="hero-tray">
+        <picture class="responsive-figure">
           <source type="image/avif" srcset="/images/480w/hero-architecture.avif 480w, /images/768w/hero-architecture.avif 768w, /images/1200w/hero-architecture.avif 1200w" sizes="(max-width: 480px) 480px, (max-width: 768px) 768px, 1200px">
           <source type="image/webp" srcset="/images/480w/hero-architecture.webp 480w, /images/768w/hero-architecture.webp 768w, /images/1200w/hero-architecture.webp 1200w" sizes="(max-width: 480px) 480px, (max-width: 768px) 768px, 1200px">
-          <img src="/images/768w/hero-architecture.jpg" alt="VanillaSSG Zero-Hydration Architecture Blueprint" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" style="width: 100%; height: auto; aspect-ratio: 16 / 9; display: block;">
+          <img src="/images/768w/hero-architecture.jpg" alt="VanillaSSG Zero-Hydration Architecture Blueprint" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">
         </picture>
       </div>
     </section>
 
-    <section class="spec-ledger">
+    <section class="spec-ledger" aria-label="Core Metrics">
       <div class="spec-cell">
         <div class="spec-value">0 KB</div>
-        <div class="spec-label">Runtime Payload</div>
+        <div class="spec-label">Runtime payload</div>
       </div>
       <div class="spec-cell">
         <div class="spec-value">100/100</div>
-        <div class="spec-label"><a href="/items/item-one/" class="cross-ref-link" title="Explore Lighthouse 100/100 Metrics">Lighthouse</a> Score</div>
+        <div class="spec-label"><a href="/items/item-one/" class="cross-ref-link" title="Explore Lighthouse 100/100 Metrics">Lighthouse</a> score</div>
       </div>
       <div class="spec-cell">
         <div class="spec-value">$0/mo</div>
-        <div class="spec-label">Edge Hosting</div>
+        <div class="spec-label">Edge hosting</div>
       </div>
       <div class="spec-cell">
         <div class="spec-value">&lt;200</div>
-        <div class="spec-label">Lines Per File</div>
+        <div class="spec-label">Lines per file</div>
       </div>
     </section>
 
-    <div class="page-header" style="border: none; padding-bottom: 0; margin-bottom: 1rem;">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        ARCHITECTURE SPECIFICATION
-      </div>
-      <h2>Core Engineering Highlights</h2>
-    </div>
-
-    <section class="ledger-grid">
-      <div class="ledger-item">
-        <div class="ledger-meta">01 / ARCHITECTURE</div>
-        <h3>Zero Hydration Overhead</h3>
-        <p>Pre-render complete HTML documents straight from edge servers. No waiting for megabytes of framework JavaScript to hydrate before users can read.</p>
+    <section aria-labelledby="highlights-heading">
+      <div class="section-head">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Architecture specification</span>
+        </div>
+        <h2 id="highlights-heading">Core engineering highlights</h2>
       </div>
 
-      <div class="ledger-item">
-        <div class="ledger-meta">02 / INFRASTRUCTURE</div>
-        <h3>$0/Month Edge Hosting</h3>
-        <p>Eliminate expensive VPS servers and database bills. Deploy pure static HTML to Cloudflare Pages or GitHub Pages with unlimited bandwidth.</p>
-      </div>
+      <div class="ledger-grid">
+        <article class="ledger-item">
+          <span class="ledger-meta">01 · Architecture</span>
+          <h3>Zero hydration overhead</h3>
+          <p>Pre-render complete HTML documents straight from edge servers. No waiting for megabytes of framework JavaScript to hydrate before users can read.</p>
+        </article>
 
-      <div class="ledger-item">
-        <div class="ledger-meta">03 / AUTHORING</div>
-        <h3>Native Markdown Compiler</h3>
-        <p>Write content in Markdown with YAML frontmatter. Builds word counts, reading times, and Google Article schemas with zero dependencies.</p>
-      </div>
+        <article class="ledger-item">
+          <span class="ledger-meta">02 · Infrastructure</span>
+          <h3>$0/month edge hosting</h3>
+          <p>Eliminate expensive VPS servers and database bills. Deploy pure static HTML to Cloudflare Pages or GitHub Pages with unlimited bandwidth.</p>
+        </article>
 
-      <div class="ledger-item">
-        <div class="ledger-meta">04 / SOCIAL DISCOVERY</div>
-        <h3>Dynamic Vector OG Cards</h3>
-        <p>Every article automatically generates a custom 1200x630 vector SVG social preview card with branded typography and category tags.</p>
-      </div>
+        <article class="ledger-item">
+          <span class="ledger-meta">03 · Authoring</span>
+          <h3>Native Markdown compiler</h3>
+          <p>Write content in Markdown with YAML frontmatter. Builds word counts, reading times, and Google Article schemas with zero dependencies.</p>
+        </article>
 
-      <div class="ledger-item">
-        <div class="ledger-meta">05 / CRAWL SIGNALS</div>
-        <h3>Search Crawler Directives</h3>
-        <p>Automated XML sitemaps using real file modification dates (mtime), dynamic robots.txt sync, RSS 2.0 feed, and 404 crawler guard.</p>
-      </div>
+        <article class="ledger-item">
+          <span class="ledger-meta">04 · Social discovery</span>
+          <h3>Dynamic vector OG cards</h3>
+          <p>Every article automatically generates a custom 1200×630 vector SVG social preview card with branded typography and category tags.</p>
+        </article>
 
-      <div class="ledger-item">
-        <div class="ledger-meta">06 / PERFORMANCE</div>
-        <h3>Automated Image Engine</h3>
-        <p>Sharp automatically builds 480w & 1200w AVIF, WebP, and JPEG variants. Cuts cellular payloads by up to 97% with zero layout shift.</p>
-      </div>
+        <article class="ledger-item">
+          <span class="ledger-meta">05 · Crawl signals</span>
+          <h3>Search crawler directives</h3>
+          <p>Automated XML sitemaps using real file modification dates (mtime), dynamic robots.txt sync, RSS 2.0 feed, and 404 crawler guard.</p>
+        </article>
 
-      <div class="ledger-item">
-        <div class="ledger-meta">07 / CODE HYGIENE</div>
-        <h3>Strict Sub-200-Line Code</h3>
-        <p>Modular simplicity across all scripts and styles keeps logic maintainable, auditable, and resilient to AI context saturation.</p>
+        <article class="ledger-item">
+          <span class="ledger-meta">06 · Performance</span>
+          <h3>Automated image engine</h3>
+          <p>Sharp automatically builds 480w &amp; 1200w AVIF, WebP, and JPEG variants. Cuts cellular payloads by up to 97% with zero layout shift.</p>
+        </article>
+
+        <article class="ledger-item">
+          <span class="ledger-meta">07 · Code hygiene</span>
+          <h3>Strict sub-200-line code</h3>
+          <p>Modular simplicity across all scripts and styles keeps logic maintainable, auditable, and resilient to AI context saturation.</p>
+        </article>
       </div>
     </section>
 
-    <section class="benchmark-section" style="margin: 3.5rem 0 2rem; border-top: 1px solid var(--border-color); padding-top: 2.5rem;">
+    <section class="benchmark-section" aria-labelledby="benchmark-heading">
       <div class="status-pill">
         <span class="status-dot"></span>
-        COMPRESSION BENCHMARK
+        <span>Compression benchmark</span>
       </div>
-      <h2>Automated Image Pipeline Performance</h2>
-      <p style="color: var(--text-secondary); max-width: 680px; margin-bottom: 1.5rem;">Real-world transmission metrics for the landing page hero graphic compiled through <code>scripts/optimize-images.js</code>:</p>
-      
-      <div style="overflow-x: auto; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-surface);">
-        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+      <h2 id="benchmark-heading">Automated image pipeline performance</h2>
+      <p class="section-subtitle">Real-world transmission metrics for the landing page hero graphic compiled through <code>scripts/optimize-images.js</code>:</p>
+
+      <div class="table-card">
+        <table class="benchmark-table">
           <thead>
-            <tr style="border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.02);">
-              <th style="padding: 0.75rem 1rem; color: var(--text-primary);">Variant</th>
-              <th style="padding: 0.75rem 1rem; color: var(--text-primary);">Resolution</th>
-              <th style="padding: 0.75rem 1rem; color: var(--text-primary);">Format</th>
-              <th style="padding: 0.75rem 1rem; color: var(--text-primary);">File Size</th>
-              <th style="padding: 0.75rem 1rem; color: var(--accent);">Bandwidth Saved</th>
+            <tr>
+              <th>Variant</th>
+              <th>Resolution</th>
+              <th>Format</th>
+              <th>File size</th>
+              <th>Bandwidth saved</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom: 1px solid var(--border-color);">
-              <td style="padding: 0.75rem 1rem; font-weight: 600;">Raw Source</td>
-              <td style="padding: 0.75rem 1rem; color: var(--text-secondary);">2400 &times; 1350</td>
-              <td style="padding: 0.75rem 1rem;">PNG</td>
-              <td style="padding: 0.75rem 1rem; font-weight: 700;">252 KB</td>
-              <td style="padding: 0.75rem 1rem; color: var(--text-secondary);">Baseline (Local)</td>
-            </tr>
-            <tr style="border-bottom: 1px solid var(--border-color);">
-              <td style="padding: 0.75rem 1rem; font-weight: 600;">Desktop AVIF</td>
-              <td style="padding: 0.75rem 1rem; color: var(--text-secondary);">1200 &times; 675</td>
-              <td style="padding: 0.75rem 1rem;">AVIF</td>
-              <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent);">23 KB</td>
-              <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent);">90.9% Saved</td>
-            </tr>
-            <tr style="border-bottom: 1px solid var(--border-color);">
-              <td style="padding: 0.75rem 1rem; font-weight: 600;">Desktop WebP</td>
-              <td style="padding: 0.75rem 1rem; color: var(--text-secondary);">1200 &times; 675</td>
-              <td style="padding: 0.75rem 1rem;">WebP</td>
-              <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent);">22 KB</td>
-              <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent);">91.3% Saved</td>
-            </tr>
-            <tr style="border-bottom: 1px solid var(--border-color);">
-              <td style="padding: 0.75rem 1rem; font-weight: 600;">Mobile WebP</td>
-              <td style="padding: 0.75rem 1rem; color: var(--text-secondary);">480 &times; 270</td>
-              <td style="padding: 0.75rem 1rem;">WebP</td>
-              <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent);">5.4 KB</td>
-              <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent);">97.8% Saved</td>
+            <tr>
+              <td class="cell-strong">Raw source</td>
+              <td>2400 &times; 1350</td>
+              <td>PNG</td>
+              <td class="cell-strong">252 KB</td>
+              <td>Baseline (local)</td>
             </tr>
             <tr>
-              <td style="padding: 0.75rem 1rem; font-weight: 600;">Mobile AVIF</td>
-              <td style="padding: 0.75rem 1rem; color: var(--text-secondary);">480 &times; 270</td>
-              <td style="padding: 0.75rem 1rem;">AVIF</td>
-              <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent);">6.1 KB</td>
-              <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent);">97.6% Saved</td>
+              <td class="cell-strong">Desktop AVIF</td>
+              <td>1200 &times; 675</td>
+              <td>AVIF</td>
+              <td class="cell-accent">23 KB</td>
+              <td class="cell-accent">90.9% saved</td>
+            </tr>
+            <tr>
+              <td class="cell-strong">Desktop WebP</td>
+              <td>1200 &times; 675</td>
+              <td>WebP</td>
+              <td class="cell-accent">22 KB</td>
+              <td class="cell-accent">91.3% saved</td>
+            </tr>
+            <tr>
+              <td class="cell-strong">Mobile WebP</td>
+              <td>480 &times; 270</td>
+              <td>WebP</td>
+              <td class="cell-accent">5.4 KB</td>
+              <td class="cell-accent">97.8% saved</td>
+            </tr>
+            <tr>
+              <td class="cell-strong">Mobile AVIF</td>
+              <td>480 &times; 270</td>
+              <td>AVIF</td>
+              <td class="cell-accent">6.1 KB</td>
+              <td class="cell-accent">97.6% saved</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="showcase-cards-section" style="margin: 3rem 0; border-top: 1px solid var(--border-color); padding-top: 2.5rem;">
+    <section class="showcase-cards-section" aria-labelledby="showcase-heading">
       <div class="status-pill">
         <span class="status-dot"></span>
-        VISUAL CARD ASSETS
+        <span>Visual card assets</span>
       </div>
-      <h2>Dynamic OpenGraph Vector Showcase</h2>
-      <p style="color: var(--text-secondary); max-width: 680px; margin-bottom: 2rem;">Every content post automatically receives a branded 1200&times;630 vector preview card in Kinetic Lime and Signal Orange:</p>
+      <h2 id="showcase-heading">Dynamic OpenGraph vector showcase</h2>
+      <p class="section-subtitle">Every content post automatically receives a branded 1200&times;630 vector preview card:</p>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
-        <a href="/items/item-one/" style="text-decoration: none; border: 1px solid var(--border-color); border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-surface); transition: border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-color)'">
-          <img src="/og/item-one.svg" alt="Zero Hydration Architecture Card" width="1200" height="630" loading="lazy" style="display: block; width: 100%; height: auto;">
-          <div style="padding: 1rem;">
-            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--secondary);">01 / ARCHITECTURE</span>
-            <h3 style="margin: 0.35rem 0 0; color: var(--text-primary); font-size: 1.05rem;">Zero Hydration Architecture</h3>
+      <div class="showcase-grid">
+        <a href="/items/item-one/" class="folio-card">
+          <div class="folio-tray">
+            <img src="/og/item-one.svg" alt="Zero Hydration Architecture Card" width="1200" height="630" loading="lazy">
+          </div>
+          <div class="folio-body">
+            <span class="folio-tag">01 · Architecture</span>
+            <h3>Zero hydration architecture</h3>
           </div>
         </a>
 
-        <a href="/items/item-two/" style="text-decoration: none; border: 1px solid var(--border-color); border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-surface); transition: border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-color)'">
-          <img src="/og/item-two.svg" alt="Performance First CSS Card" width="1200" height="630" loading="lazy" style="display: block; width: 100%; height: auto;">
-          <div style="padding: 1rem;">
-            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--secondary);">02 / PERFORMANCE</span>
-            <h3 style="margin: 0.35rem 0 0; color: var(--text-primary); font-size: 1.05rem;">Performance-First CSS</h3>
+        <a href="/items/item-two/" class="folio-card">
+          <div class="folio-tray">
+            <img src="/og/item-two.svg" alt="Performance First CSS Card" width="1200" height="630" loading="lazy">
+          </div>
+          <div class="folio-body">
+            <span class="folio-tag">02 · Performance</span>
+            <h3>Performance-first CSS</h3>
           </div>
         </a>
 
-        <a href="/items/item-three/" style="text-decoration: none; border: 1px solid var(--border-color); border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-surface); transition: border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-color)'">
-          <img src="/og/item-three.svg" alt="SEO & Social Cards Card" width="1200" height="630" loading="lazy" style="display: block; width: 100%; height: auto;">
-          <div style="padding: 1rem;">
-            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--secondary);">03 / SEO</span>
-            <h3 style="margin: 0.35rem 0 0; color: var(--text-primary); font-size: 1.05rem;">SEO &amp; OpenGraph Standard</h3>
+        <a href="/items/item-three/" class="folio-card">
+          <div class="folio-tray">
+            <img src="/og/item-three.svg" alt="SEO & Social Cards Card" width="1200" height="630" loading="lazy">
+          </div>
+          <div class="folio-body">
+            <span class="folio-tag">03 · SEO</span>
+            <h3>SEO &amp; OpenGraph standard</h3>
           </div>
         </a>
       </div>
 
-      <div style="margin-top: 2rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-surface);">
-        <picture class="responsive-figure" style="margin: 0; border: none;">
+      <div class="banner-tray">
+        <picture class="responsive-figure">
           <source type="image/avif" srcset="/images/480w/og-image.avif 480w, /images/1200w/og-image.avif 1200w" sizes="(max-width: 640px) 100vw, 1200px">
           <source type="image/webp" srcset="/images/480w/og-image.webp 480w, /images/1200w/og-image.webp 1200w" sizes="(max-width: 640px) 100vw, 1200px">
           <img src="/images/1200w/og-image.jpg" alt="VanillaSSG Universal Spec Banner" width="1200" height="630" loading="lazy" decoding="async">
@@ -285,7 +315,12 @@
   <footer class="site-footer">
   <div class="footer-container">
     <div class="footer-brand">
-      <div class="footer-logo">⚡ VanillaSSG</div>
+      <div class="footer-logo">
+        <svg class="logo-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        <span>VanillaSSG</span>
+      </div>
       <p class="footer-tagline">High performance, zero-hydration static site architecture.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer Navigation">
@@ -294,6 +329,7 @@
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="/items/">Collection Demo</a></li>
+          <li><a href="/ui-ux-playbook.html">UI/UX Playbook</a></li>
           <li><a href="/about.html">About</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
         </ul>
