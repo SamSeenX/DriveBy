@@ -1,6 +1,6 @@
 {
   "name": "vanilla-ssg-by-samseen",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "type": "module",
   "description": "Production-ready Vanilla JS + Vite Static Site Generator starter kit",
   "license": "MIT",

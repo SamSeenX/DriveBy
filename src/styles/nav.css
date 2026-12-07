@@ -1,59 +1,104 @@
-/* Navigation Bar & Mobile-First Responsive Drawer */
+/* Navigation Bar, Visual Swatch Pill & Responsive Drawer */
 
 .nav-list {
   display: flex;
   list-style: none;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
   text-decoration: none;
-  color: var(--text-secondary);
+  color: var(--color-muted);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   transition: color var(--transition-fast);
 }
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--accent);
+  color: var(--color-accent);
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
 }
 
-.theme-toggle {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 0.4rem 0.6rem;
+/* Visual Swatch Pill Switcher */
+.theme-switcher-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.theme-swatch-btn {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--swatch-bg) 48%, var(--swatch-accent) 52%);
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.28);
   cursor: pointer;
-  font-size: 1rem;
+  padding: 0;
+  transition: transform 140ms var(--ease-press), box-shadow 140ms ease;
+}
+
+/* Expand invisible hit area to 44px without inflating pill height */
+.theme-swatch-btn::after {
+  content: '';
+  position: absolute;
+  inset: -11px;
+}
+
+.theme-swatch-btn:hover {
+  transform: scale(1.12);
+}
+
+.theme-swatch-btn:active {
+  transform: scale(0.92);
+}
+
+.theme-swatch-btn.active {
+  box-shadow:
+    inset 0 0 0 1px rgba(128, 128, 128, 0.2),
+    0 0 0 2px var(--color-surface-alt),
+    0 0 0 3.5px var(--color-accent);
 }
 
 .mobile-menu-btn {
   display: none;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  width: 38px;
-  height: 38px;
-  padding: 7px;
+  background: var(--color-surface-alt);
+  border: none;
+  border-radius: 999px;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 11px;
   cursor: pointer;
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
+  transition: transform var(--transition-fast);
+}
+
+.mobile-menu-btn:active {
+  transform: scale(0.95);
 }
 
 .hamburger-line {
   display: block;
   width: 100%;
   height: 2px;
-  background-color: var(--text-primary);
-  border-radius: 1px;
+  background-color: var(--color-ink);
+  border-radius: 2px;
   transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
@@ -69,26 +114,28 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .mobile-menu-btn {
     display: flex;
   }
 
   .site-nav {
     position: absolute;
-    top: var(--header-height);
+    top: 100%;
     left: 0;
     right: 0;
-    background-color: var(--bg-surface);
-    border-bottom: 1px solid var(--border-color);
+    background-color: var(--color-float-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--color-border);
     box-shadow: var(--card-shadow);
-    padding: 1rem 1.5rem;
+    padding: 0.75rem 1.5rem 1rem;
     display: none;
   }
 
   .site-nav.is-open {
     display: block;
-    animation: drawerSlide 0.2s ease-out forwards;
+    animation: drawerSlide 180ms var(--ease-press) forwards;
   }
 
   .nav-list {
@@ -97,18 +144,18 @@
   }
 
   .nav-link {
-    display: block;
-    padding: 0.75rem 0.5rem;
-    border-radius: var(--radius-sm);
-    font-size: 1.05rem;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 12px;
+    font-size: 1rem;
   }
 
   .nav-link:hover {
-    background-color: var(--bg-secondary);
+    background-color: var(--color-surface-alt);
   }
 }
 
 @keyframes drawerSlide {
-  from { opacity: 0; transform: translateY(-8px); }
+  from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: translateY(0); }
 }

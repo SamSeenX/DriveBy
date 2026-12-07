@@ -1,127 +1,175 @@
-/* Showcase Components: Technical CLI Terminal & Architectural Spec Ledger */
+/* Showcase Components: Tonal CLI Pill, Hero Preview Tray, Spec Ledger & Benchmark Table */
 
-/* Terminal Box */
 .terminal-card {
   max-width: 620px;
-  margin: 0 auto 3rem;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  margin: 0 auto 2.5rem;
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius-card);
+  padding: 0.55rem 0.65rem 0.55rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   text-align: left;
-}
-
-.terminal-header {
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-color);
-  padding: 0.5rem 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
-}
-
-.terminal-prompt-tag {
-  color: var(--accent-secondary);
-  font-weight: 700;
-}
-
-.terminal-body {
-  padding: 0.9rem 1.25rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  background-color: var(--bg-surface);
 }
 
 .terminal-code {
   font-family: var(--font-mono);
-  font-size: 0.92rem;
-  color: var(--text-primary);
+  font-size: 0.9rem;
+  color: var(--color-ink);
   white-space: nowrap;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.terminal-code::-webkit-scrollbar {
+  display: none;
 }
 
 .terminal-prompt-symbol {
-  color: var(--accent);
+  color: var(--color-accent);
+  font-weight: 700;
   margin-right: 0.5rem;
   user-select: none;
 }
 
 .copy-btn {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-chip);
+  border: var(--card-border);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 0.35rem 0.75rem;
   cursor: pointer;
   white-space: nowrap;
-  transition: all var(--transition-fast);
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .copy-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  color: var(--color-accent);
 }
 
-/* Zero-Tax Architectural Spec Ledger */
-.spec-ledger {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin: 2.5rem 0 3.5rem;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+.copy-btn:active {
+  transform: scale(0.95);
+}
+
+.copy-btn.is-copied {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Tinted Hero Preview Tray */
+.hero-tray {
+  margin-top: 1.5rem;
+  padding: 12px 12px 0;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-alt);
+  box-shadow: var(--card-shadow);
   overflow: hidden;
 }
 
-.spec-cell {
-  padding: 1.5rem 1rem;
-  text-align: center;
-  border-right: 1px solid var(--border-color);
-  position: relative;
+.hero-tray .responsive-figure {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px 12px 0 0;
+  box-shadow: none;
 }
 
-.spec-cell:last-child {
-  border-right: none;
+.hero-tray img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* Tonal Architectural Spec Ledger */
+.spec-ledger {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 2.5rem 0 3.5rem;
+}
+
+.spec-cell {
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  padding: 1.5rem 1rem;
+  text-align: center;
 }
 
 .spec-value {
   font-family: var(--font-mono);
-  font-size: 2rem;
+  font-size: 1.9rem;
   font-weight: 800;
-  color: var(--accent);
+  color: var(--color-accent);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
 .spec-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  margin-top: 0.4rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-top: 0.45rem;
 }
 
-@media (max-width: 680px) {
+/* Benchmark Table Surface */
+.benchmark-section,
+.showcase-cards-section {
+  margin: 3.5rem 0;
+}
+
+.table-card {
+  margin-top: 1.25rem;
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.benchmark-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.benchmark-table thead tr {
+  background-color: var(--color-surface-alt);
+}
+
+.benchmark-table th {
+  padding: 0.85rem 1.15rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.benchmark-table td {
+  padding: 0.85rem 1.15rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.benchmark-table td.cell-strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.benchmark-table td.cell-accent {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+@media (max-width: 720px) {
   .spec-ledger {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .spec-cell:nth-child(2) {
-    border-right: none;
-  }
-
-  .spec-cell:nth-child(1),
-  .spec-cell:nth-child(2) {
-    border-bottom: 1px solid var(--border-color);
   }
 }

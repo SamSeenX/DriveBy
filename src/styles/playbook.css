@@ -1,0 +1,145 @@
+/* UI/UX Playbook Page: Token Swatches, Custom Controls, Do/Don't Grid, Modal & Toast */
+
+.playbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.15rem;
+  margin: 1.25rem 0 2.5rem;
+}
+
+.swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.swatch-chip {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.2);
+}
+
+.swatch-chip.is-primary { background-color: var(--color-accent); }
+.swatch-chip.is-secondary { background-color: var(--color-accent-2); }
+.swatch-chip.is-surface-alt { background-color: var(--color-surface-alt); }
+.swatch-chip.is-surface { background-color: var(--color-surface); }
+
+/* Do vs Don't Comparison Cards */
+.do-dont-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.15rem;
+  margin: 1.25rem 0 2.75rem;
+}
+
+.rule-card {
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  padding: 1.5rem;
+}
+
+.rule-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-chip);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.rule-badge.is-do {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.rule-badge.is-dont {
+  background-color: var(--color-accent-2-soft);
+  color: var(--color-accent-2-ink);
+}
+
+.rule-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.93rem;
+}
+
+/* Custom Accessible Controls (Zero Native Checkboxes/Radios/Selects) */
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1.15rem;
+}
+
+.segmented-pill {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-chip);
+  background-color: var(--color-surface-alt);
+  gap: 4px;
+}
+
+.segment-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.9rem;
+  border: none;
+  border-radius: var(--radius-chip);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.segment-btn[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.custom-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--touch-min);
+  cursor: pointer;
+  font-size: 0.92rem;
+  color: var(--color-ink);
+}
+
+.custom-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background-color: var(--color-surface-alt);
+  border: 2px solid var(--color-border);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.custom-check input:checked {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.custom-check input:checked::after {
+  content: '';
+  width: 6px;
+  height: 10px;
+  border: solid var(--color-accent-ink);
+  border-width: 0 2.2px 2.2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}

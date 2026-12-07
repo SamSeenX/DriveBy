@@ -1,46 +1,122 @@
-/* Article & Collection Cards */
+/* Article, Collection & Showcase Folio Cards */
+
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin: 2.5rem 0 4rem;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 4rem;
 }
 
 .card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1.75rem;
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
 }
 
 .card h3 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  margin: 0.5rem 0;
+  margin: 0.45rem 0;
   letter-spacing: -0.02em;
+  color: var(--color-ink);
 }
 
 .card h3 a {
-  color: var(--text-primary);
+  color: var(--color-ink);
   text-decoration: none;
-  transition: color var(--transition-fast);
 }
 
 .card h3 a:hover {
-  color: var(--accent);
+  color: var(--color-accent);
 }
 
 .card p {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
+  color: var(--color-muted);
+  font-size: 0.94rem;
   line-height: 1.55;
   flex-grow: 1;
+}
+
+/* Tinted Cover Trays for Visual Showcase */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.folio-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.folio-card:hover {
+  transform: translateY(-3px);
+}
+
+.folio-card:active {
+  transform: scale(0.985);
+}
+
+.folio-tray {
+  background-color: var(--color-surface-alt);
+  padding: 10px 10px 0;
+}
+
+.folio-tray img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px 10px 0 0;
+}
+
+.folio-body {
+  padding: 1rem 1.25rem 1.2rem;
+}
+
+.folio-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--badge-ink);
+  margin-bottom: 0.3rem;
+}
+
+.folio-body h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.banner-tray {
+  margin-top: 1.5rem;
+  padding: 12px 12px 0;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-alt);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.banner-tray .responsive-figure {
+  margin: 0;
+  border-radius: 12px 12px 0 0;
+  box-shadow: none;
 }

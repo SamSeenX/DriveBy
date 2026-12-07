@@ -1,8 +1,7 @@
-/* Component Styling: Hero, Architectural Grid, Buttons, Prose, Cross-Links */
+/* Component Styling: Hero, Tonal Cards, Pill Buttons, Prose & Cross-Links */
 
-/* Hero Section */
 .hero {
-  padding: 4rem 0 2rem;
+  padding: 3.5rem 0 2rem;
   text-align: center;
 }
 
@@ -10,185 +9,157 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--accent-light);
-  border: 1px solid var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #14532d;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-chip);
+  background-color: var(--color-accent-soft);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-accent);
   margin-bottom: 1.25rem;
 }
 
-[data-theme="dark"] .status-pill {
-  color: var(--accent);
-}
-
 .status-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background-color: var(--accent);
+  background-color: var(--color-accent);
 }
 
 .hero h1 {
-  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
-  letter-spacing: -0.04em;
+  font-size: clamp(2.1rem, 5.2vw, 3.45rem);
+  letter-spacing: -0.035em;
   line-height: 1.1;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.15rem;
   font-weight: 800;
+  color: var(--color-ink);
 }
 
 .hero p {
-  font-size: 1.15rem;
-  color: var(--text-secondary);
-  max-width: 640px;
-  margin: 0 auto 1.8rem;
+  font-size: 1.12rem;
+  color: var(--color-muted);
+  max-width: 620px;
+  margin: 0 auto 1.85rem;
   line-height: 1.6;
 }
 
 .hero-actions {
   display: flex;
-  gap: 1rem;
+  gap: 0.85rem;
   justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: 2.2rem;
+  margin-bottom: 2.25rem;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.6rem;
-  border-radius: var(--radius-sm);
-  font-weight: 700;
+  min-height: var(--touch-min);
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--radius-chip);
+  font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  transition: all var(--transition-fast);
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.97);
 }
 
 .btn-primary {
-  background-color: var(--accent);
-  color: #ffffff;
-  border: 1px solid var(--accent);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  box-shadow: var(--card-shadow);
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background-color: var(--color-accent-hover);
+  color: var(--color-accent-ink);
 }
 
 .btn-secondary {
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: var(--card-border);
+  box-shadow: var(--card-shadow);
 }
 
 .btn-secondary:hover {
-  border-color: var(--accent-secondary);
-  color: var(--accent-secondary);
+  background-color: var(--color-surface-alt);
+  color: var(--color-accent);
 }
 
-/* Continuous Hairline Ledger Grid (Replaces Generic SaaS Cards) */
+/* Section Heading Block */
+.section-head {
+  margin: 3.5rem 0 1.5rem;
+}
+
+.section-head h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  margin-bottom: 0.45rem;
+}
+
+.section-subtitle {
+  color: var(--color-muted);
+  max-width: 640px;
+  font-size: 0.98rem;
+}
+
+/* Tonal Highlight Grid (Replaces 1px Boxed Wireframes) */
 .ledger-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1px;
-  background-color: var(--border-color);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  margin: 3.5rem 0;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.15rem;
+  margin: 1.5rem 0 3.5rem;
 }
 
 .ledger-item {
-  background-color: var(--bg-surface);
-  padding: 2rem 1.75rem;
-  position: relative;
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  padding: 1.65rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ledger-item:hover {
+  transform: translateY(-2px);
 }
 
 .ledger-meta {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--accent-secondary);
-  letter-spacing: 0.08em;
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-chip);
+  background-color: var(--badge-bg);
+  color: var(--badge-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
   margin-bottom: 0.85rem;
 }
 
 .ledger-item h3 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-ink);
 }
 
 .ledger-item p {
-  color: var(--text-secondary);
-  font-size: 0.92rem;
+  color: var(--color-muted);
+  font-size: 0.93rem;
   line-height: 1.55;
-}
-
-/* Content Page Layout */
-.page-header {
-  padding: 2.5rem 0 1.5rem;
-  border-bottom: 1px solid var(--border-color);
-  margin-bottom: 2rem;
-}
-
-.page-header h1 {
-  font-size: 2.25rem;
-  margin-bottom: 0.5rem;
-}
-
-.prose {
-  max-width: 760px;
-  margin-bottom: 4rem;
-}
-
-.prose p, .prose ul, .prose ol {
-  margin-bottom: 1.25rem;
-  color: var(--text-secondary);
-}
-
-.responsive-figure {
-  display: block;
-  margin: 1.75rem 0;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  border: 1px solid var(--border-color);
-  background: var(--bg-surface);
-}
-
-.responsive-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;
-}
-
-.changelog-body h2 {
-  font-size: 1.5rem;
-  margin-top: 2rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px dashed var(--border-color);
-  color: var(--accent);
-}
-
-.changelog-body h3 {
-  font-size: 1.1rem;
-  margin-top: 1.25rem;
-  color: var(--secondary);
 }
 
 @media (max-width: 640px) {
   .hero-actions .btn {
     width: 100%;
-    justify-content: center;
   }
 }

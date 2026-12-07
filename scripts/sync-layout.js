@@ -38,9 +38,16 @@ function syncFile(relPath) {
 
   let updated = content;
 
-  // Ensure theme pre-activation script in head to prevent FOUC
-  if (!updated.includes('vanilla_app_theme')) {
-    const themeScript = `<script>(function(){var s=localStorage.getItem('vanilla_app_theme');if(s==='dark'){document.documentElement.setAttribute('data-theme','dark');}})();</script>`;
+  // Ensure zero-FOUC theme bootstrap script in head
+  const themeScript = `<script>(function(){var b={paper:'#f4f3ef',expressive:'#eef4f2',graphite:'#111518'},c={paper:'light',expressive:'light',graphite:'dark'},t='paper';try{var s=localStorage.getItem('app-theme');if(s&&b[s])t=s;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='graphite';}catch(e){}var r=document.documentElement;r.dataset.ui=t;r.style.backgroundColor=b[t];r.style.colorScheme=c[t];})();</script>`;
+  const legacyThemeScriptRegex = /<script>\(function\(\)\{var s=localStorage\.getItem\('vanilla_app_theme'\)[\s\S]*?<\/script>/;
+  const newThemeScriptRegex = /<script>\(function\(\)\{var b=\{paper:'#f4f3ef'[\s\S]*?<\/script>/;
+
+  if (legacyThemeScriptRegex.test(updated)) {
+    updated = updated.replace(legacyThemeScriptRegex, themeScript);
+  } else if (newThemeScriptRegex.test(updated)) {
+    updated = updated.replace(newThemeScriptRegex, themeScript);
+  } else {
     updated = updated.replace(
       '<link rel="stylesheet"',
       `${themeScript}\n  <link rel="stylesheet"`

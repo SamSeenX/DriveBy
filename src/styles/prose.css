@@ -1,0 +1,51 @@
+/* Prose, Content Pages, Responsive Figures & Changelog */
+
+.page-header {
+  padding: 2.5rem 0 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.prose {
+  max-width: 760px;
+  margin-bottom: 4rem;
+}
+
+.prose p, .prose ul, .prose ol {
+  margin-bottom: 1.25rem;
+  color: var(--color-muted);
+}
+
+.responsive-figure {
+  display: block;
+  margin: 1.75rem 0;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--card-shadow);
+}
+
+.responsive-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.changelog-body h2 {
+  font-size: 1.45rem;
+  margin-top: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-accent);
+}
+
+.changelog-body h3 {
+  font-size: 1.08rem;
+  margin-top: 1.25rem;
+  color: var(--badge-ink);
+}

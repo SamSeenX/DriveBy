@@ -36,7 +36,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>(function(){var s=localStorage.getItem('vanilla_app_theme');if(s==='dark'){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <script>(function(){var b={paper:'#f4f3ef',expressive:'#eef4f2',graphite:'#111518'},c={paper:'light',expressive:'light',graphite:'dark'},t='paper';try{var s=localStorage.getItem('app-theme');if(s&&b[s])t=s;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='graphite';}catch(e){}var r=document.documentElement;r.dataset.ui=t;r.style.backgroundColor=b[t];r.style.colorScheme=c[t];})();</script>
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="application/ld+json">
   {
@@ -51,8 +51,10 @@
 <body>
   <header class="site-header">
   <div class="header-container">
-    <a href="/" class="brand-logo" aria-label="Home">
-      <span class="logo-icon">⚡</span>
+    <a href="/" class="brand-logo" aria-label="VanillaSSG Home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+      </svg>
       <span class="logo-text">VanillaSSG</span>
     </a>
     <nav id="site-nav" class="site-nav" aria-label="Main Navigation">
@@ -66,7 +68,11 @@
       </ul>
     </nav>
     <div class="header-actions">
-      <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <div class="theme-switcher-pill" role="group" aria-label="Theme Switcher">
+        <button type="button" class="theme-swatch-btn" data-theme="paper" title="Calm Paper" aria-label="Switch to Calm Paper theme" aria-pressed="true" style="--swatch-bg: #0f766e; --swatch-accent: #ff6440;"></button>
+        <button type="button" class="theme-swatch-btn" data-theme="expressive" title="Material Expressive" aria-label="Switch to Material Expressive theme" aria-pressed="false" style="--swatch-bg: #d6ebe4; --swatch-accent: #0d9488;"></button>
+        <button type="button" class="theme-swatch-btn" data-theme="graphite" title="Dark Graphite" aria-label="Switch to Dark Graphite theme" aria-pressed="false" style="--swatch-bg: #111518; --swatch-accent: #2dd4bf;"></button>
+      </div>
       <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
@@ -90,11 +96,17 @@
       <h1>Changelog</h1>
 <p>All notable changes to VanillaSSG are documented in this file.<br>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <p>---</p>
+<h2>[1.3.0] - 2026-12-07</h2>
+<h3>Added</h3>
+<ul><li><strong>3-Style <code>data-ui</code> Design System</strong>: Added <code>paper</code> (Calm Paper Studio), <code>expressive</code> (Material Expressive), and <code>graphite</code> (Dark Graphite Studio) palettes in <code>src/styles/tokens.css</code> with zero-FOUC OS dark-mode auto-detection and a visual split-tone swatch pill switcher.</li><li><strong>Generalized Secondary Accent Tokens</strong>: Standardized <code>--color-accent-2</code>, <code>--color-accent-2-soft</code>, and <code>--color-accent-2-ink</code> across all three themes for passive metadata and categorization.</li><li><strong>UI/UX & Theming Playbook</strong>: Added <code>docs/UI_UX_PLAYBOOK.md</code> and interactive <code>/ui-ux-playbook.html</code> page (indexed in <code>sitemap.xml</code> and linked from <code>index.html</code>, <code>/items/</code>, and footer) featuring live themed modal, toast, segmented pill, and custom checkbox demos plus Do's and Don'ts.</li></ul>
+<h3>Changed</h3>
+<ul><li><strong>Tonal Depth & Frosted Chrome</strong>: Redesigned <code>index.html</code> and shared stylesheets (<code>layout.css</code>, <code>nav.css</code>, <code>components.css</code>, <code>cards.css</code>, <code>showcase.css</code>, <code>prose.css</code>, <code>playbook.css</code>, <code>overlay.css</code>) with frosted sticky headers, recessed tinted cover trays, sentence-case headings, and monochrome inline SVG icons in place of boxed wireframe borders and emojis.</li></ul>
+<p>---</p>
 <h2>[1.2.0] - 2026-11-07</h2>
 <h3>Added</h3>
 <ul><li><strong>Agentic Browsing & AI Discoverability</strong>: Implemented compliant <code>public/llms.txt</code> documentation manifest following the official standard with required <code># Title</code> header and verified links.</li><li><strong>Agentic Resource Discovery (ARD)</strong>: Added machine-readable <code>public/.well-known/ard.json</code> manifest linked via <code><link rel="ard"></code> in <code>src/core/templates/seo.js</code> to eliminate malformed HTML-fallback 404 errors during AI agent crawls.</li><li><strong>LLM Content Manifest Link</strong>: Registered <code><link rel="alternate" type="text/plain" href="/llms.txt"></code> in HTML document heads for automated agent indexation.</li><li><strong>Framework Update Manager</strong>: Added <code>scripts/check-updates.js</code> (cached 24-hr GitHub release checker) and <code>scripts/update-framework.js</code> (<code>npm run update</code>) to allow downstream sites to pull template upgrades safely via Git upstream merge.</li></ul>
 <h3>Fixed</h3>
-<ul><li><strong>Cumulative Layout Shift (CLS) on Hero Element</strong>: Locked <code>.hero-image-wrap</code>, <code>.responsive-figure</code>, and <code><img></code> to explicit <code>aspect-ratio: 16 / 9</code> and <code>width: 100%</code> inline and in stylesheet rules, eliminating layout movement during viewport resize and mobile agent crawls.</li><li><strong>Smart Asset Inlining</strong>: Upgraded <code>vite.config.js</code> to automatically inline tiny runtime JS modules (under 5 KB) alongside critical CSS (under 20 KB), eliminating chained render-blocking requests in Lighthouse audits.</li></ul>
+<ul><li><strong>Cumulative Layout Shift (CLS) on Hero Element</strong>: Locked <code>.hero-image-wrap</code>, <code>.responsive-figure</code>, and <code><img></code> to explicit <code>aspect-ratio: 16 / 9</code> and <code>width: 100%</code> inline and in stylesheet rules, eliminating layout movement during viewport resize and mobile agent crawls.</li><li><strong>Smart Asset Inlining</strong>: Upgraded <code>vite.config.js</code> to automatically inline tiny runtime JS modules (under 5 KB) alongside critical CSS (under 20 KB), eliminating chained render-blocking requests in <a href="/items/item-one/" class="cross-ref-link" title="Explore Lighthouse 100/100 Metrics">Lighthouse</a> audits.</li></ul>
 <p>---</p>
 <h2>[1.1.0] - 2026-10-24</h2>
 <h3>Added</h3>
@@ -123,7 +135,12 @@
   <footer class="site-footer">
   <div class="footer-container">
     <div class="footer-brand">
-      <div class="footer-logo">⚡ VanillaSSG</div>
+      <div class="footer-logo">
+        <svg class="logo-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        <span>VanillaSSG</span>
+      </div>
       <p class="footer-tagline">High performance, zero-hydration static site architecture.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer Navigation">
@@ -132,6 +149,7 @@
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="/items/">Collection Demo</a></li>
+          <li><a href="/ui-ux-playbook.html">UI/UX Playbook</a></li>
           <li><a href="/about.html">About</a></li>
           <li><a href="/changelog.html">Changelog</a></li>
         </ul>
