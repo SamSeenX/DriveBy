@@ -122,7 +122,7 @@ function generateArchivePage(items) {
         </div>
         <h3><a href="/items/${item.id}/">${item.title}</a></h3>
         <p>${item.tagline}</p>
-        <a href="/items/${item.id}/" class="btn btn-secondary" style="margin-top: 1rem;">Read Guide &rarr;</a>
+        <a href="/items/${item.id}/" class="btn btn-primary" style="margin-top: 1rem;">Read Guide &rarr;</a>
       </div>`).join('\n') + `\n      <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
           <span class="ledger-meta" style="margin-bottom: 0;">Design System</span>
@@ -130,7 +130,7 @@ function generateArchivePage(items) {
         </div>
         <h3><a href="/ui-ux-playbook.html">UI/UX &amp; Theming Playbook</a></h3>
         <p>Tonal surface depth, 3-style data-ui theming, primary vs secondary accent rules, and accessible custom controls.</p>
-        <a href="/ui-ux-playbook.html" class="btn btn-secondary" style="margin-top: 1rem;">Open Playbook &rarr;</a>
+        <a href="/ui-ux-playbook.html" class="btn btn-primary" style="margin-top: 1rem;">Open Playbook &rarr;</a>
       </div>`;
 
   return `<!DOCTYPE html>
