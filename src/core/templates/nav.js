@@ -5,11 +5,10 @@
 
 export const NAV_ITEMS = [
   { label: 'Home', href: '/' },
-  { label: 'Items', href: '/items/' },
+  { label: 'Launch Game', href: '/game/' },
   { label: 'About', href: '/about.html' },
   { label: 'Changelog', href: '/changelog.html' },
-  { label: 'Contact', href: 'https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen/issues' },
-  { label: 'GitHub ↗', href: 'https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen' }
+  { label: 'Buy Me a Coffee', href: 'https://buymeacoffee.com/samseen' }
 ];
 
 export function getNavHtml(currentPath = '/') {

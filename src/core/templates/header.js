@@ -1,6 +1,6 @@
 /**
  * Header Sub-Template
- * Renders the frosted top landmark, brand mark, navigation links, and 3-style swatch pill.
+ * Renders the frosted top landmark, DriveBy brand mark, navigation links, and 3-style swatch pill.
  */
 
 import { getNavHtml } from './nav.js';
@@ -10,11 +10,15 @@ export function getHeaderHtml(currentPath = '/') {
 
   return `<header class="site-header">
   <div class="header-container">
-    <a href="/" class="brand-logo" aria-label="VanillaSSG Home">
-      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+    <a href="/" class="brand-logo" aria-label="DriveBy Home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 13l2-5h9l4 5h3v4h-2" />
+        <path d="M5 17H3v-4" />
+        <circle cx="7.5" cy="17.5" r="2.5" />
+        <circle cx="16.5" cy="17.5" r="2.5" />
+        <path d="M10 17.5h4" />
       </svg>
-      <span class="logo-text">VanillaSSG</span>
+      <span class="logo-text">DriveBy</span>
     </a>
     ${navHtml}
     <div class="header-actions">
