@@ -1,0 +1,111 @@
+.showroom-ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(18px, env(safe-area-inset-top)) 20px max(22px, env(safe-area-inset-bottom));
+}
+
+.showroom-ui[hidden] { display: none; }
+
+.showroom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.showroom-title {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-border);
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.showroom-footer {
+  align-self: center;
+  width: min(560px, 100%);
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-border);
+  backdrop-filter: blur(14px);
+  pointer-events: auto;
+  text-align: center;
+}
+
+.showroom-row-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hud-muted);
+  margin-bottom: 6px;
+}
+
+.showroom-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.rig-tab, .map-tab {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hud-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--hud-ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rig-tab.is-active, .map-tab.is-active {
+  background: var(--hud-accent);
+  border-color: transparent;
+}
+
+.showroom-info h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.showroom-info p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--hud-muted);
+}
+
+.showroom-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.drive-btn {
+  min-height: 46px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: none;
+  background: var(--hud-accent-2);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.drive-btn:active { transform: scale(0.96); }
+.drive-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.driving-hud[hidden] { display: none; }

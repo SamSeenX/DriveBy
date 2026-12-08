@@ -20,6 +20,7 @@ export function createCameraRig(canvas) {
   camera.position.set(0, 4, 10);
 
   let modeIndex = 0;
+  let orbitEnabled = false;
   let targetYaw = 0;
   let targetPitch = 0;
   let yawOffset = 0;
@@ -33,7 +34,7 @@ export function createCameraRig(canvas) {
   const smoothLook = new THREE.Vector3(0, 1, 0);
 
   function onMouseMove(e) {
-    if (MODES[modeIndex].name === 'Hood') return;
+    if (!orbitEnabled || MODES[modeIndex].name === 'Hood') return;
     if (lastX === null || lastY === null) {
       lastX = e.clientX;
       lastY = e.clientY;
@@ -52,7 +53,7 @@ export function createCameraRig(canvas) {
   }
 
   function onCanvasClick() {
-    if (document.pointerLockElement !== canvas) {
+    if (orbitEnabled && document.pointerLockElement !== canvas) {
       canvas?.requestPointerLock?.();
     }
   }
@@ -142,5 +143,13 @@ export function createCameraRig(canvas) {
     }
   }
 
-  return { camera, cycleMode, update, resize, destroy, getModeName: () => MODES[modeIndex].name };
+  function setOrbitEnabled(val) {
+    orbitEnabled = val;
+    if (!val) {
+      targetYaw = 0;
+      targetPitch = 0;
+    }
+  }
+
+  return { camera, cycleMode, update, resize, destroy, setOrbitEnabled, getModeName: () => MODES[modeIndex].name };
 }
