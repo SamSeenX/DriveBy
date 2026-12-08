@@ -79,5 +79,12 @@ export function createDebugView(scene, physics, vehicle) {
     }
   }
 
-  return { toggle, update };
+  function setVehicle(nextVehicle) {
+    vehicle = nextVehicle;
+    vehicle.debugEnabled = group.visible;
+    vehicle.debugRays = [[], [], [], []];
+    if (group.visible) buildBoxWireframes();
+  }
+
+  return { toggle, update, setVehicle };
 }

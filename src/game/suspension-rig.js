@@ -38,7 +38,7 @@ function orientBetween(mesh, a, b, scaleLen = true) {
  * solid front/rear axles, differential pumpkins, 4-link control arms,
  * telescoping shock absorbers, and compressing coil springs.
  */
-export function createSuspensionRig(scene, chassisMesh, wheelMeshes) {
+export function createSuspensionRig(scene, chassisMesh, wheelMeshes, spec) {
   const axleMat = createToonMat('#334155');
   const shockBodyMat = createToonMat('#fbbf24');
   const pistonMat = createToonMat('#e2e8f0');
@@ -55,11 +55,13 @@ export function createSuspensionRig(scene, chassisMesh, wheelMeshes) {
   });
 
   // 4 corners: telescoping shock body, chrome piston, coil spring, and control arm
+  const fz = spec ? spec.frontZ + 0.06 : -1.32;
+  const rz = spec ? spec.rearZ - 0.06 : 1.26;
   const frameShockMounts = [
-    new THREE.Vector3(-0.62, 0.14, -1.32),
-    new THREE.Vector3(0.62, 0.14, -1.32),
-    new THREE.Vector3(-0.62, 0.14, 1.26),
-    new THREE.Vector3(0.62, 0.14, 1.26)
+    new THREE.Vector3(-0.62, 0.14, fz),
+    new THREE.Vector3(0.62, 0.14, fz),
+    new THREE.Vector3(-0.62, 0.14, rz),
+    new THREE.Vector3(0.62, 0.14, rz)
   ];
   const frameArmMounts = [
     new THREE.Vector3(-0.52, -0.02, -0.45),
@@ -123,5 +125,10 @@ export function createSuspensionRig(scene, chassisMesh, wheelMeshes) {
     }
   }
 
-  return { update };
+  function destroy() {
+    for (const a of axles) scene.remove(a.tube, a.diff);
+    for (const c of corners) scene.remove(c.shockUpper, c.shockLower, c.spring, c.arm);
+  }
+
+  return { update, destroy };
 }
