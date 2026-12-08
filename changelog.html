@@ -36,7 +36,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>(function(){var s=localStorage.getItem('vanilla_app_theme');if(s==='dark'){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <script>(function(){var b={paper:'#f4f3ef',expressive:'#eef4f2',graphite:'#111518'},c={paper:'light',expressive:'light',graphite:'dark'},t='paper';try{var s=localStorage.getItem('app-theme');if(s&&b[s])t=s;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='graphite';}catch(e){}var r=document.documentElement;r.dataset.ui=t;r.style.backgroundColor=b[t];r.style.colorScheme=c[t];})();</script>
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="application/ld+json">
   {
@@ -51,20 +51,23 @@
 <body>
   <header class="site-header">
   <div class="header-container">
-    <a href="/" class="brand-logo" aria-label="VanillaSSG Home">
-      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+    <a href="/" class="brand-logo" aria-label="DriveBy Home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 13l2-5h9l4 5h3v4h-2" />
+        <path d="M5 17H3v-4" />
+        <circle cx="7.5" cy="17.5" r="2.5" />
+        <circle cx="16.5" cy="17.5" r="2.5" />
+        <path d="M10 17.5h4" />
       </svg>
-      <span class="logo-text">VanillaSSG</span>
+      <span class="logo-text">DriveBy</span>
     </a>
     <nav id="site-nav" class="site-nav" aria-label="Main Navigation">
       <ul class="nav-list">
         <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/items/" class="nav-link">Items</a></li>
+        <li><a href="/game/" class="nav-link">Launch Game</a></li>
         <li><a href="/about.html" class="nav-link">About</a></li>
         <li><a href="/changelog.html" class="nav-link active" aria-current="page">Changelog</a></li>
-        <li><a href="https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen/issues" class="nav-link" target="_blank" rel="noopener noreferrer">Contact</a></li>
-        <li><a href="https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="https://buymeacoffee.com/samseen" class="nav-link" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></li>
       </ul>
     </nav>
     <div class="header-actions">
@@ -94,45 +97,9 @@
 
     <div class="prose changelog-body">
       <h1>Changelog</h1>
-<p>All notable changes to VanillaSSG are documented in this file.<br>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
-<p>---</p>
-<h2>[1.3.1] - 2026-12-07</h2>
-<h3>Fixed</h3>
-<ul><li><strong>100/100 <a href="/items/item-one/" class="cross-ref-link" title="Explore Lighthouse 100/100 Metrics">Lighthouse</a> Performance & Accessibility</strong>: Raised <code>CSS_INLINE_LIMIT</code> to <code>24 KB</code> in <code>vite.config.js</code> with <code>[Lighthouse Guard]</code> budget warnings to eliminate render-blocking CSS, tightened hero <code><picture></code> <code>sizes</code> to prevent oversized <code>1200w</code> downloads, and added <code>--color-accent-soft-ink</code> for <code>>= 5.6:1</code> contrast on status pills and badges.</li></ul>
-<p>---</p>
-<h2>[1.3.0] - 2026-12-07</h2>
+<h2>[0.1.0] - 2026-12-08</h2>
 <h3>Added</h3>
-<ul><li><strong>3-Style <code>data-ui</code> Design System</strong>: Added <code>paper</code> (Calm Paper Studio), <code>expressive</code> (Material Expressive), and <code>graphite</code> (Dark Graphite Studio) palettes in <code>src/styles/tokens.css</code> with zero-FOUC OS dark-mode auto-detection and a visual split-tone swatch pill switcher.</li><li><strong>Generalized Secondary Accent Tokens</strong>: Standardized <code>--color-accent-2</code>, <code>--color-accent-2-soft</code>, and <code>--color-accent-2-ink</code> across all three themes for passive metadata and categorization.</li><li><strong>UI/UX & Theming Playbook</strong>: Added <code>docs/UI_UX_PLAYBOOK.md</code> and interactive <code>/ui-ux-playbook.html</code> page (indexed in <code>sitemap.xml</code> and linked from <code>index.html</code>, <code>/items/</code>, and footer) featuring live themed modal, toast, segmented pill, and custom checkbox demos plus Do's and Don'ts.</li></ul>
-<h3>Changed</h3>
-<ul><li><strong>Tonal Depth & Frosted Chrome</strong>: Redesigned <code>index.html</code> and shared stylesheets (<code>layout.css</code>, <code>nav.css</code>, <code>components.css</code>, <code>cards.css</code>, <code>showcase.css</code>, <code>prose.css</code>, <code>playbook.css</code>, <code>overlay.css</code>) with frosted sticky headers, recessed tinted cover trays, sentence-case headings, and monochrome inline SVG icons in place of boxed wireframe borders and emojis.</li></ul>
-<p>---</p>
-<h2>[1.2.0] - 2026-11-07</h2>
-<h3>Added</h3>
-<ul><li><strong>Agentic Browsing & AI Discoverability</strong>: Implemented compliant <code>public/llms.txt</code> documentation manifest following the official standard with required <code># Title</code> header and verified links.</li><li><strong>Agentic Resource Discovery (ARD)</strong>: Added machine-readable <code>public/.well-known/ard.json</code> manifest linked via <code><link rel="ard"></code> in <code>src/core/templates/seo.js</code> to eliminate malformed HTML-fallback 404 errors during AI agent crawls.</li><li><strong>LLM Content Manifest Link</strong>: Registered <code><link rel="alternate" type="text/plain" href="/llms.txt"></code> in HTML document heads for automated agent indexation.</li><li><strong>Framework Update Manager</strong>: Added <code>scripts/check-updates.js</code> (cached 24-hr GitHub release checker) and <code>scripts/update-framework.js</code> (<code>npm run update</code>) to allow downstream sites to pull template upgrades safely via Git upstream merge.</li></ul>
-<h3>Fixed</h3>
-<ul><li><strong>Cumulative Layout Shift (CLS) on Hero Element</strong>: Locked <code>.hero-image-wrap</code>, <code>.responsive-figure</code>, and <code><img></code> to explicit <code>aspect-ratio: 16 / 9</code> and <code>width: 100%</code> inline and in stylesheet rules, eliminating layout movement during viewport resize and mobile agent crawls.</li><li><strong>Smart Asset Inlining</strong>: Upgraded <code>vite.config.js</code> to automatically inline tiny runtime JS modules (under 5 KB) alongside critical CSS (under 20 KB), eliminating chained render-blocking requests in Lighthouse audits.</li></ul>
-<p>---</p>
-<h2>[1.1.0] - 2026-10-24</h2>
-<h3>Added</h3>
-<ul><li><strong>Automated Responsive Image Pipeline</strong>: Integrated <code>sharp</code> to compile master assets from <code>src/assets/images/</code> into 6 modern variants across <code>public/images/480w/</code> and <code>public/images/1200w/</code>.</li><li><strong>Modern Format Support</strong>: Automated simultaneous AVIF and WebP generation alongside highly compressed JPEG fallbacks.</li><li><strong>Zero-CLS Layout Registry</strong>: Built <code>src/core/image-manifest.json</code> recording native dimensions and aspect ratios to prevent Cumulative Layout Shifts.</li><li><strong>Markdown Image Transformer</strong>: Updated <code>scripts/markdown-parser.js</code> to automatically convert markdown images into zero-hydration responsive <code><picture></code> tags.</li><li><strong>Picture Sub-Template</strong>: Created reusable <code>src/core/templates/picture.js</code> component for static page templates.</li><li><strong>Multi-Platform Favicons</strong>: Added pre-rendered 32x32 <code>favicon.ico</code> and 180x180 <code>apple-touch-icon.png</code> in kinetic lime and signal orange.</li><li><strong>Public Changelog</strong>: Added <code>CHANGELOG.md</code> and dedicated static <code>/changelog.html</code> showcase page.</li></ul>
-<p>---</p>
-<h2>[1.0.3] - 2026-10-23</h2>
-<h3>Changed</h3>
-<ul><li><strong>Contact Workflow</strong>: Replaced legacy contact form page with direct GitHub Issues links across all navigation menus and footers.</li><li><strong>Route Pruning</strong>: Removed <code>contact.html</code> to eliminate dead form inputs and maintenance overhead.</li><li><strong>Sitemap Sync</strong>: Updated canonical sitemap from 9 to 8 verified routes.</li></ul>
-<p>---</p>
-<h2>[1.0.2] - 2026-10-23</h2>
-<h3>Fixed</h3>
-<ul><li><strong>WhatsApp Link Previews</strong>: Constrained OpenGraph thumbnail dimensions to 256x256 under 300KB to reliably trigger compact side-by-side cards.</li><li><strong>XML Parsing Exception</strong>: Replaced invalid HTML <code>&bull;</code> entities in <code>public/og-thumbnail.svg</code> with native unicode bullets to prevent crawler parse errors.</li></ul>
-<h3>Added</h3>
-<ul><li><strong>Automated 256x256 Thumbnail Engine</strong>: Added high-density raster generation pipeline via <code>rsvg-convert</code>.</li></ul>
-<p>---</p>
-<h2>[1.0.1] - 2026-10-23</h2>
-<h3>Added</h3>
-<ul><li><strong>Architectural Spec-Sheet Theme</strong>: Complete visual overhaul featuring a technical grid aesthetic, monospaced metadata badges, and high-contrast palettes.</li><li><strong>Kinetic Color System</strong>: Introduced Kinetic Lime Green (<code>#22c55e</code>) primary and Signal Orange (<code>#f97316</code>) accent tokens.</li><li><strong>Clean Demo Reset</strong>: Added <code>scripts/clean-demo.js</code> (<code>npm run clean:demo</code>) allowing developers to wipe starter content in one command.</li><li><strong>Open Source Licensing</strong>: Added official MIT <code>LICENSE</code> file and declared package metadata.</li></ul>
-<p>---</p>
-<h2>[1.0.0] - 2026-10-21</h2>
-<h3>Added</h3>
-<ul><li><strong>Zero-Hydration SSG Engine</strong>: Production-ready static site generator built on top of Vite and vanilla JavaScript with zero runtime framework overhead.</li><li><strong>Custom Markdown Compiler</strong>: Zero-dependency parser with YAML frontmatter support, word count calculation, and reading time estimation.</li><li><strong>Pretty URL Generator</strong>: Automated pretty routing (<code>/items/<slug>/index.html</code>) alongside flat alias compatibility.</li><li><strong>Full SEO & Syndication Suite</strong>: Automated dynamic sitemaps, robots.txt, and RSS 2.0 feed generation with live filesystem timestamps.</li><li><strong>Cloudflare Edge Ready</strong>: Zero-cost serverless hosting compatibility on Cloudflare Pages.</li></ul>
+<ul><li>Bootstrapped project from VanillaSSG (<code>ssg.samseen.dev</code> template) with <code>/</code>, <code>/about.html</code>, <code>/privacy.html</code>, <code>/terms.html</code>, and Buy Me a Coffee support links.</li><li>Added <code>/game/</code> simulator route using <code>Three.js</code> and <code>cannon-es</code>.</li><li>Implemented procedural Ford F-150 style 4x4 truck mesh, <code>RaycastVehicle</code> suspension, 6-speed Auto/Manual drivetrain, Web Audio V8 engine sound, flat proving ground with physics crates, and Chase/Far/Hood cameras.</li></ul>
     </div>
   </main>
 
@@ -140,25 +107,28 @@
   <div class="footer-container">
     <div class="footer-brand">
       <div class="footer-logo">
-        <svg class="logo-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        <svg class="logo-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 13l2-5h9l4 5h3v4h-2" />
+          <path d="M5 17H3v-4" />
+          <circle cx="7.5" cy="17.5" r="2.5" />
+          <circle cx="16.5" cy="17.5" r="2.5" />
+          <path d="M10 17.5h4" />
         </svg>
-        <span>VanillaSSG</span>
+        <span>DriveBy</span>
       </div>
-      <p class="footer-tagline">Zero-hydration static site architecture.</p>
+      <p class="footer-tagline">Realistic 3D 4x4 driving simulator in your browser.</p>
     </div>
     <nav class="footer-links" aria-label="Footer Navigation">
       <a href="/">Home</a>
-      <a href="/items/">Items</a>
-      <a href="/ui-ux-playbook.html">UI/UX Playbook</a>
+      <a href="/game/">Launch Game</a>
       <a href="/about.html">About</a>
       <a href="/changelog.html">Changelog</a>
-      <a href="https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://buymeacoffee.com/samseen" target="_blank" rel="noopener noreferrer">Buy Me a Coffee ↗</a>
     </nav>
   </div>
   <div class="footer-bottom">
     <p class="footer-credit">
-      <span>&copy; 2026 VanillaSSG Starter. Made with</span>
+      <span>&copy; 2026 DriveBy Simulator. Made with</span>
       <svg class="heart-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-label="love">
         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
       </svg>
@@ -167,7 +137,7 @@
     <div class="footer-legal">
       <a href="/privacy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
-      <a href="https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen/issues" target="_blank" rel="noopener noreferrer">Contact ↗</a>
+      <a href="https://buymeacoffee.com/samseen" target="_blank" rel="noopener noreferrer">Support ☕</a>
     </div>
   </div>
 </footer>

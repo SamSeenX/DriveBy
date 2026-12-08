@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VanillaSSG: Zero-Hydration Vanilla JS Static Site Generator</title>
-  <meta name="description" content="Production-ready, zero-hydration static site generator built with Vite and vanilla JS. Instant 100/100 Lighthouse performance, $0/month free edge hosting, and strict sub-200-line modularity.">
+  <title>DriveBy: Anime-Pastel 3D 4x4 Driving Simulator</title>
+  <meta name="description" content="Drive a bold toyish 4x4 pickup truck in your browser with raycast suspension, 6-speed gear shifting, drive-over obstacles, and procedural V8 audio.">
     <!-- Search Engine Directives -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
@@ -14,8 +14,8 @@
   <meta property="og:site_name" content="VanillaSSG">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="VanillaSSG: Zero-Hydration Vanilla JS Static Site Generator">
-  <meta property="og:description" content="Production-ready, zero-hydration static site generator built with Vite and vanilla JS. Instant 100/100 Lighthouse performance, $0/month free edge hosting, and strict sub-200-line modularity.">
+  <meta property="og:title" content="DriveBy: Anime-Pastel 3D 4x4 Driving Simulator">
+  <meta property="og:description" content="Drive a bold toyish 4x4 pickup truck in your browser with raycast suspension, 6-speed gear shifting, drive-over obstacles, and procedural V8 audio.">
   <meta property="og:url" content="https://ssg.samseen.dev/">
   <meta property="og:image" content="https://ssg.samseen.dev/og-thumbnail.png">
   <meta property="og:image:width" content="256">
@@ -25,43 +25,46 @@
 
   <!-- Twitter Compact Card (Side-by-Side Thumbnail) -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="VanillaSSG: Zero-Hydration Vanilla JS Static Site Generator">
-  <meta name="twitter:description" content="Production-ready, zero-hydration static site generator built with Vite and vanilla JS. Instant 100/100 Lighthouse performance, $0/month free edge hosting, and strict sub-200-line modularity.">
+  <meta name="twitter:title" content="DriveBy: Anime-Pastel 3D 4x4 Driving Simulator">
+  <meta name="twitter:description" content="Drive a bold toyish 4x4 pickup truck in your browser with raycast suspension, 6-speed gear shifting, drive-over obstacles, and procedural V8 audio.">
   <meta name="twitter:image" content="https://ssg.samseen.dev/og-thumbnail.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script>(function(){var b={paper:'#f4f3ef',expressive:'#eef4f2',graphite:'#111518'},c={paper:'light',expressive:'light',graphite:'dark'},t='paper';try{var s=localStorage.getItem('app-theme');if(s&&b[s])t=s;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='graphite';}catch(e){}var r=document.documentElement;r.dataset.ui=t;r.style.backgroundColor=b[t];r.style.colorScheme=c[t];})();</script>
   <link rel="stylesheet" href="/src/styles/main.css">
-  <link rel="canonical" href="https://ssg.samseen.dev/">
+  <link rel="stylesheet" href="/src/styles/landing.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "VanillaSSG",
-    "operatingSystem": "Any",
-    "applicationCategory": "DeveloperApplication",
+    "@type": "VideoGame",
+    "name": "DriveBy",
+    "operatingSystem": "Web Browser",
+    "applicationCategory": "Game",
+    "genre": "Driving Simulator",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Production-ready Vanilla JavaScript + Vite static site generator template with zero hydration overhead.",
-    "url": "https://ssg.samseen.dev"
+    "description": "Anime-pastel 3D 4x4 driving simulator with raycast suspension, gear shifting, and procedural Web Audio engine sound."
   }
   </script>
 </head>
 <body>
   <header class="site-header">
   <div class="header-container">
-    <a href="/" class="brand-logo" aria-label="VanillaSSG Home">
-      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+    <a href="/" class="brand-logo" aria-label="DriveBy Home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 13l2-5h9l4 5h3v4h-2" />
+        <path d="M5 17H3v-4" />
+        <circle cx="7.5" cy="17.5" r="2.5" />
+        <circle cx="16.5" cy="17.5" r="2.5" />
+        <path d="M10 17.5h4" />
       </svg>
-      <span class="logo-text">VanillaSSG</span>
+      <span class="logo-text">DriveBy</span>
     </a>
     <nav id="site-nav" class="site-nav" aria-label="Main Navigation">
       <ul class="nav-list">
         <li><a href="/" class="nav-link active" aria-current="page">Home</a></li>
-        <li><a href="/items/" class="nav-link">Items</a></li>
+        <li><a href="/game/" class="nav-link">Launch Game</a></li>
         <li><a href="/about.html" class="nav-link">About</a></li>
         <li><a href="/changelog.html" class="nav-link">Changelog</a></li>
-        <li><a href="https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen/issues" class="nav-link" target="_blank" rel="noopener noreferrer">Contact</a></li>
-        <li><a href="https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="https://buymeacoffee.com/samseen" class="nav-link" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></li>
       </ul>
     </nav>
     <div class="header-actions">
@@ -83,232 +86,86 @@
     <section class="hero">
       <div class="status-pill">
         <span class="status-dot"></span>
-        <span>Static edge spec · Vite 6</span>
+        <span>Milestone 1 · Pastel 4x4 Proving Ground</span>
       </div>
-      <h1>Zero-hydration Vanilla JS static site generator</h1>
-      <p>Ship fast multi-page static websites straight to the edge with pure HTML, Vite, and zero client framework runtime. Host free on Cloudflare Pages.</p>
+      <h1>Bold toyish 4x4 physics in your browser</h1>
+      <p>Crawl over pastel planks, slabs, and stacked blocks with real raycast suspension, 6-speed gear shifting, and procedural V8 audio. Instant browser play with zero downloads.</p>
 
       <div class="hero-actions">
-        <a href="https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        <a href="/game/" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4" />
           </svg>
-          <span>Use template on GitHub</span>
+          <span>Launch Game</span>
         </a>
-        <a href="/items/" class="btn btn-secondary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-          </svg>
-          <span>Explore demo pages</span>
+        <a href="https://buymeacoffee.com/samseen" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          <span>Buy Me a Coffee ☕</span>
         </a>
-        <a href="/ui-ux-playbook.html" class="btn btn-secondary">
-          <span>UI/UX Playbook</span>
+        <a href="#controls" class="btn btn-secondary">
+          <span>Driving Controls</span>
         </a>
       </div>
 
-      <div class="terminal-card">
-        <div class="terminal-code">
-          <span class="terminal-prompt-symbol">$</span><span id="copy-cmd-text">npx degit SamSeenX/Vanilla-SSG-by-SamSeen my-site</span>
-        </div>
-        <button id="copy-cmd-btn" class="copy-btn" type="button" aria-label="Copy scaffold command">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-          </svg>
-          <span class="copy-label">Copy</span>
-        </button>
-      </div>
-
-      <div class="hero-tray">
-        <picture class="responsive-figure">
-          <source type="image/avif" srcset="/images/480w/hero-architecture.avif 480w, /images/768w/hero-architecture.avif 768w, /images/1200w/hero-architecture.avif 1200w" sizes="(max-width: 480px) 480px, (max-width: 1024px) 768px, 1072px">
-          <source type="image/webp" srcset="/images/480w/hero-architecture.webp 480w, /images/768w/hero-architecture.webp 768w, /images/1200w/hero-architecture.webp 1200w" sizes="(max-width: 480px) 480px, (max-width: 1024px) 768px, 1072px">
-          <img src="/images/768w/hero-architecture.jpg" alt="VanillaSSG Zero-Hydration Architecture Blueprint" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">
-        </picture>
+      <div class="hero-stage">
+        <img src="/images/hero-truck.svg" alt="DriveBy pastel 4x4 truck crawling over toy blocks" width="800" height="320">
       </div>
     </section>
 
-    <section class="spec-ledger" aria-label="Core Metrics">
+    <section class="spec-ledger" aria-label="Simulator Highlights">
+      <div class="spec-cell">
+        <div class="spec-value">4x4</div>
+        <div class="spec-label">Raycast Suspension</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-value">6-SPD</div>
+        <div class="spec-label">Auto &amp; Manual</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-value">V8</div>
+        <div class="spec-label">Procedural Audio</div>
+      </div>
       <div class="spec-cell">
         <div class="spec-value">0 KB</div>
-        <div class="spec-label">Runtime payload</div>
-      </div>
-      <div class="spec-cell">
-        <div class="spec-value">100/100</div>
-        <div class="spec-label"><a href="/items/item-one/" class="cross-ref-link" title="Explore Lighthouse 100/100 Metrics">Lighthouse</a> score</div>
-      </div>
-      <div class="spec-cell">
-        <div class="spec-value">$0/mo</div>
-        <div class="spec-label">Edge hosting</div>
-      </div>
-      <div class="spec-cell">
-        <div class="spec-value">&lt;200</div>
-        <div class="spec-label">Lines per file</div>
+        <div class="spec-label">Landing Overhead</div>
       </div>
     </section>
 
-    <section aria-labelledby="highlights-heading">
-      <div class="section-head">
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span>Architecture specification</span>
-        </div>
-        <h2 id="highlights-heading">Core engineering highlights</h2>
-      </div>
-
-      <div class="ledger-grid">
-        <article class="ledger-item">
-          <span class="ledger-meta">01 · Architecture</span>
-          <h3>Zero hydration overhead</h3>
-          <p>Pre-render complete HTML documents straight from edge servers. No waiting for megabytes of framework JavaScript to hydrate before users can read.</p>
-        </article>
-
-        <article class="ledger-item">
-          <span class="ledger-meta">02 · Infrastructure</span>
-          <h3>$0/month edge hosting</h3>
-          <p>Eliminate expensive VPS servers and database bills. Deploy pure static HTML to Cloudflare Pages or GitHub Pages with unlimited bandwidth.</p>
-        </article>
-
-        <article class="ledger-item">
-          <span class="ledger-meta">03 · Authoring</span>
-          <h3>Native Markdown compiler</h3>
-          <p>Write content in Markdown with YAML frontmatter. Builds word counts, reading times, and Google Article schemas with zero dependencies.</p>
-        </article>
-
-        <article class="ledger-item">
-          <span class="ledger-meta">04 · Social discovery</span>
-          <h3>Dynamic vector OG cards</h3>
-          <p>Every article automatically generates a custom 1200×630 vector SVG social preview card with branded typography and category tags.</p>
-        </article>
-
-        <article class="ledger-item">
-          <span class="ledger-meta">05 · Crawl signals</span>
-          <h3>Search crawler directives</h3>
-          <p>Automated XML sitemaps using real file modification dates (mtime), dynamic robots.txt sync, RSS 2.0 feed, and 404 crawler guard.</p>
-        </article>
-
-        <article class="ledger-item">
-          <span class="ledger-meta">06 · Performance</span>
-          <h3>Automated image engine</h3>
-          <p>Sharp automatically builds 480w &amp; 1200w AVIF, WebP, and JPEG variants. Cuts cellular payloads by up to 97% with zero layout shift.</p>
-        </article>
-
-        <article class="ledger-item">
-          <span class="ledger-meta">07 · Code hygiene</span>
-          <h3>Strict sub-200-line code</h3>
-          <p>Modular simplicity across all scripts and styles keeps logic maintainable, auditable, and resilient to AI context saturation.</p>
-        </article>
-      </div>
+    <h2 class="section-heading">Built for Playful Realism</h2>
+    <section class="features-grid" aria-label="Simulator Features">
+      <article class="card">
+        <span class="card-tag">Suspension</span>
+        <h3>Independent 4x4 Articulation</h3>
+        <p>Test spring travel, rebound damping, and body roll over staggered planks, stepped concrete slabs, and twin speed-bump ramps.</p>
+      </article>
+      <article class="card">
+        <span class="card-tag">Vehicle</span>
+        <h3>Toyish Orange Wrangler 4x4</h3>
+        <p>Chunky body-colored fenders, 7-slot grille, charcoal roof, rear spare tire, and oversized off-road tires in bold anime-pastel colors.</p>
+      </article>
+      <article class="card">
+        <span class="card-tag">Audio &amp; Gears</span>
+        <h3>6-Speed Shifting &amp; V8 Synth</h3>
+        <p>Switch between Automatic and Manual shifting while a real-time Web Audio V8 synthesizer responds to RPM, load, and gear drops.</p>
+      </article>
     </section>
 
-    <section class="benchmark-section" aria-labelledby="benchmark-heading">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>Compression benchmark</span>
-      </div>
-      <h2 id="benchmark-heading">Automated image pipeline performance</h2>
-      <p class="section-subtitle">Real-world transmission metrics for the landing page hero graphic compiled through <code>scripts/optimize-images.js</code>:</p>
-
-      <div class="table-card">
-        <table class="benchmark-table">
-          <thead>
-            <tr>
-              <th>Variant</th>
-              <th>Resolution</th>
-              <th>Format</th>
-              <th>File size</th>
-              <th>Bandwidth saved</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="cell-strong">Raw source</td>
-              <td>2400 &times; 1350</td>
-              <td>PNG</td>
-              <td class="cell-strong">252 KB</td>
-              <td>Baseline (local)</td>
-            </tr>
-            <tr>
-              <td class="cell-strong">Desktop AVIF</td>
-              <td>1200 &times; 675</td>
-              <td>AVIF</td>
-              <td class="cell-accent">23 KB</td>
-              <td class="cell-accent">90.9% saved</td>
-            </tr>
-            <tr>
-              <td class="cell-strong">Desktop WebP</td>
-              <td>1200 &times; 675</td>
-              <td>WebP</td>
-              <td class="cell-accent">22 KB</td>
-              <td class="cell-accent">91.3% saved</td>
-            </tr>
-            <tr>
-              <td class="cell-strong">Mobile WebP</td>
-              <td>480 &times; 270</td>
-              <td>WebP</td>
-              <td class="cell-accent">5.4 KB</td>
-              <td class="cell-accent">97.8% saved</td>
-            </tr>
-            <tr>
-              <td class="cell-strong">Mobile AVIF</td>
-              <td>480 &times; 270</td>
-              <td>AVIF</td>
-              <td class="cell-accent">6.1 KB</td>
-              <td class="cell-accent">97.6% saved</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="showcase-cards-section" aria-labelledby="showcase-heading">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>Visual card assets</span>
-      </div>
-      <h2 id="showcase-heading">Dynamic OpenGraph vector showcase</h2>
-      <p class="section-subtitle">Every content post automatically receives a branded 1200&times;630 vector preview card:</p>
-
-      <div class="showcase-grid">
-        <a href="/items/item-one/" class="folio-card">
-          <div class="folio-tray">
-            <img src="/og/item-one.svg" alt="Zero Hydration Architecture Card" width="1200" height="630" loading="lazy">
-          </div>
-          <div class="folio-body">
-            <span class="folio-tag">01 · Architecture</span>
-            <h3>Zero hydration architecture</h3>
-          </div>
-        </a>
-
-        <a href="/items/item-two/" class="folio-card">
-          <div class="folio-tray">
-            <img src="/og/item-two.svg" alt="Performance First CSS Card" width="1200" height="630" loading="lazy">
-          </div>
-          <div class="folio-body">
-            <span class="folio-tag">02 · Performance</span>
-            <h3>Performance-first CSS</h3>
-          </div>
-        </a>
-
-        <a href="/items/item-three/" class="folio-card">
-          <div class="folio-tray">
-            <img src="/og/item-three.svg" alt="SEO & Social Cards Card" width="1200" height="630" loading="lazy">
-          </div>
-          <div class="folio-body">
-            <span class="folio-tag">03 · SEO</span>
-            <h3>SEO &amp; OpenGraph standard</h3>
-          </div>
-        </a>
-      </div>
-
-      <div class="banner-tray">
-        <picture class="responsive-figure">
-          <source type="image/avif" srcset="/images/480w/og-image.avif 480w, /images/1200w/og-image.avif 1200w" sizes="(max-width: 640px) 100vw, 1200px">
-          <source type="image/webp" srcset="/images/480w/og-image.webp 480w, /images/1200w/og-image.webp 1200w" sizes="(max-width: 640px) 100vw, 1200px">
-          <img src="/images/1200w/og-image.jpg" alt="VanillaSSG Universal Spec Banner" width="1200" height="630" loading="lazy" decoding="async">
-        </picture>
-      </div>
+    <h2 id="controls" class="section-heading">Controls &amp; Roadmap</h2>
+    <section class="features-grid" aria-label="Controls and Roadmap">
+      <article class="card">
+        <span class="card-tag">Controls</span>
+        <h3>Keyboard &amp; Touch Ready</h3>
+        <p><strong>W / S</strong>: Throttle &amp; Brake. <strong>A / D</strong>: Steer. <strong>Space</strong>: Handbrake. <strong>↑ / ↓</strong>: Shift Gears. <strong>M</strong>: Manual/Auto. <strong>B</strong>: Debug Rays. <strong>Mouse</strong>: Look around.</p>
+      </article>
+      <article class="card">
+        <span class="card-tag">Roadmap</span>
+        <h3>Cities, Forests &amp; More Rigs</h3>
+        <p>Upcoming updates expand this pastel proving ground into stylized cities, forest dirt trails, hilly off-road maps, and new unlockable vehicles.</p>
+      </article>
+      <article class="card">
+        <span class="card-tag">Support</span>
+        <h3>Free &amp; Open Web</h3>
+        <p>DriveBy runs 100% client-side with zero paywalls. If you enjoy crawling over the obstacles, consider supporting development with a coffee.</p>
+      </article>
     </section>
   </main>
 
@@ -316,25 +173,28 @@
   <div class="footer-container">
     <div class="footer-brand">
       <div class="footer-logo">
-        <svg class="logo-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        <svg class="logo-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 13l2-5h9l4 5h3v4h-2" />
+          <path d="M5 17H3v-4" />
+          <circle cx="7.5" cy="17.5" r="2.5" />
+          <circle cx="16.5" cy="17.5" r="2.5" />
+          <path d="M10 17.5h4" />
         </svg>
-        <span>VanillaSSG</span>
+        <span>DriveBy</span>
       </div>
-      <p class="footer-tagline">Zero-hydration static site architecture.</p>
+      <p class="footer-tagline">Realistic 3D 4x4 driving simulator in your browser.</p>
     </div>
     <nav class="footer-links" aria-label="Footer Navigation">
       <a href="/">Home</a>
-      <a href="/items/">Items</a>
-      <a href="/ui-ux-playbook.html">UI/UX Playbook</a>
+      <a href="/game/">Launch Game</a>
       <a href="/about.html">About</a>
       <a href="/changelog.html">Changelog</a>
-      <a href="https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://buymeacoffee.com/samseen" target="_blank" rel="noopener noreferrer">Buy Me a Coffee ↗</a>
     </nav>
   </div>
   <div class="footer-bottom">
     <p class="footer-credit">
-      <span>&copy; 2026 VanillaSSG Starter. Made with</span>
+      <span>&copy; 2026 DriveBy Simulator. Made with</span>
       <svg class="heart-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-label="love">
         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
       </svg>
@@ -343,7 +203,7 @@
     <div class="footer-legal">
       <a href="/privacy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
-      <a href="https://github.com/SamSeenX/Vanilla-SSG-by-SamSeen/issues" target="_blank" rel="noopener noreferrer">Contact ↗</a>
+      <a href="https://buymeacoffee.com/samseen" target="_blank" rel="noopener noreferrer">Support ☕</a>
     </div>
   </div>
 </footer>

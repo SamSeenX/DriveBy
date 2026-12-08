@@ -25,5 +25,9 @@
   "devDependencies": {
     "sharp": "^0.35.5",
     "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "three": "^0.187.0"
   }
 }
